@@ -8,8 +8,8 @@ const custPercentage = document.querySelector("#custom-percentage");
 const tipAmount = document.querySelector("#tip-amount");
 const total = document.querySelector("#total");
 const billErrMsg = document.querySelector("#bill-error-msg");
-const peoplEerrMsg = document.querySelector("#num-of-people-error-msg");
-const btn = document.querySelector("button");
+const peopleErrMsg = document.querySelector("#num-of-people-error-msg");
+const resetBtn = document.querySelector("button");
 const selectionArr = Array.from(tipPercentage);
 
 function calcResults() {
@@ -56,8 +56,8 @@ function resetState() {
   numOfPeople.value !== "" ||
   custPercentage.value !== "" ||
   selectionArr.find((e) => e.checked)
-    ? (btn.disabled = false)
-    : (btn.disabled = true);
+    ? (resetBtn.disabled = false)
+    : (resetBtn.disabled = true);
 }
 
 form.addEventListener("input", (event) => {
@@ -70,7 +70,7 @@ form.addEventListener("input", (event) => {
   errorState(bill, billErrMsg, +bill.value === 0 && bill.value !== "");
   errorState(
     numOfPeople,
-    peoplEerrMsg,
+    peopleErrMsg,
     +numOfPeople.value === 0 && numOfPeople.value !== "",
   );
 
@@ -80,7 +80,7 @@ form.addEventListener("input", (event) => {
 });
 
 form.addEventListener("reset", () => {
-  btn.disabled = true;
+  resetBtn.disabled = true;
   errorState(bill, billErrMsg, false);
-  errorState(numOfPeople, peoplEerrMsg, false);
+  errorState(numOfPeople, peopleErrMsg, false);
 });
