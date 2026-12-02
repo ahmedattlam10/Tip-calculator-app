@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Frontend Mentor | Tip calculator app</title>
+  </head>
+  <body
+    class="min-h-dvh bg-grey-200-clr font-space-mono font-bold md:pb-20 lg:pb-40"
+  >
+    <main>
+      <img
+        src="./images/logo.svg"
+        alt="Splitter"
+        class="mx-auto mt-12 lg:mt-38"
+      />
+      <form
+        class="mt-12 flex flex-col gap-8 rounded-3xl bg-white px-6 py-8 md:mx-auto md:w-full md:max-w-152 md:px-20 md:py-12 md:shadow-[0px_10px_18px_1px_hsla(0,0%,0%,0.15)] lg:mt-16 lg:max-w-230 lg:flex-row lg:gap-12 lg:p-8"
+      >
+        <div class="lg:flex-1">
+          <div class="flex items-end justify-between">
+            <label for="basic-bill" class="text-grey-500-clr">Bill</label>
+            <p
+              id="bill-error-msg"
+              aria-live="polite"
+              class="text-orange-clr"
+            ></p>
+          </div>
+          <div class="relative mt-2">
+            <input
+              id="basic-bill"
+              type="number"
+              min="0"
+              name="The Bill"
+              placeholder="0"
+              aria-describedby="bill-error-msg"
+              required
+              class="focus-visible:outline- w-full cursor-pointer rounded-sm bg-grey-50-clr py-2 pr-4 pl-8 text-right text-2xl text-green-900-clr placeholder:text-grey-500-clr/60 focus-visible:outline-green-400-clr aria-invalid:outline-orange-clr"
+            />
+            <img
+              src="./images/icon-dollar.svg"
+              alt=""
+              class="absolute top-1/2 left-4 -translate-y-1/2"
+            />
+          </div>
+          <fieldset class="mt-8">
+            <legend class="text-grey-500-clr">Select Tip %</legend>
+
+            <div
+              class="mt-2 grid grid-cols-2 gap-4 text-center text-2xl md:grid-cols-3"
+            >
+              <input
+                id="5-percentage"
+                type="radio"
+                name="Percentage"
+                value="5"
+                class="peer/1st absolute opacity-0"
+              />
+              <label
+                for="5-percentage"
+                class="pe cursor-pointer rounded-sm bg-green-900-clr py-2 text-white transition-[color,background-color] duration-300 ease-in-out peer-checked/1st:bg-green-400-clr peer-checked/1st:text-green-900-clr hover:text-green-900-clr hover:peer-not-checked/1st:bg-green-200-clr"
+                >5%</label
+              >
+
+              <input
+                id="10-percentage"
+                type="radio"
+                name="Percentage"
+                value="10"
+                class="peer/2nd absolute opacity-0"
+              />
+              <label
+                for="10-percentage"
+                class="cursor-pointer rounded-sm bg-green-900-clr py-2 text-white transition-[color,background-color] duration-300 ease-in-out peer-checked/2nd:bg-green-400-clr peer-checked/2nd:text-green-900-clr hover:text-green-900-clr hover:peer-not-checked/2nd:bg-green-200-clr"
+                >10%</label
+              >
+
+              <input
+                id="15-percentage"
+                type="radio"
+                name="Percentage"
+                value="15"
+                class="peer/3rd absolute opacity-0"
+              />
+              <label
+                for="15-percentage"
+                class="cursor-pointer rounded-sm bg-green-900-clr py-2 text-white transition-[color,background-color] duration-300 ease-in-out peer-checked/3rd:bg-green-400-clr peer-checked/3rd:text-green-900-clr hover:text-green-900-clr hover:peer-not-checked/3rd:bg-green-200-clr"
+                >15%</label
+              >
+
+              <input
+                id="25-percentage"
+                type="radio"
+                name="Percentage"
+                value="25"
+                class="peer/4th absolute opacity-0"
+              />
+              <label
+                for="25-percentage"
+                class="cursor-pointer rounded-sm bg-green-900-clr py-2 text-white transition-[color,background-color] duration-300 ease-in-out peer-checked/4th:bg-green-400-clr peer-checked/4th:text-green-900-clr hover:text-green-900-clr hover:peer-not-checked/4th:bg-green-200-clr"
+                >25%</label
+              >
+
+              <input
+                id="50-percentage"
+                type="radio"
+                name="Percentage"
+                value="50"
+                class="peer/5th absolute opacity-0"
+              />
+              <label
+                for="50-percentage"
+                class="cursor-pointer rounded-sm bg-green-900-clr py-2 text-white transition-[color,background-color] duration-300 ease-in-out peer-checked/5th:bg-green-400-clr peer-checked/5th:text-green-900-clr hover:text-green-900-clr hover:peer-not-checked/5th:bg-green-200-clr"
+                >50%</label
+              >
+
+              <label for="custom-percentage" class="sr-only">Custom</label>
+              <input
+                id="custom-percentage"
+                type="number"
+                min="0"
+                name="Custom Percentage"
+                placeholder="Custom"
+                class="cursor-pointer rounded-sm bg-grey-50-clr py-2 text-center text-green-900-clr focus-visible:outline-green-400-clr"
+              />
+            </div>
+          </fieldset>
+          <div class="flex items-end justify-between">
+            <label for="num-of-people" class="mt-8 block text-grey-500-clr"
+              >Number of People</label
+            >
+            <p
+              id="num-of-people-error-msg"
+              aria-live="polite"
+              class="text-orange-clr"
+            ></p>
+          </div>
+          <div class="relative mt-2">
+            <input
+              id="num-of-people"
+              type="number"
+              min="1"
+              name="Number Of People"
+              aria-describedby="num-of-people-error-msg"
+              placeholder="0"
+              required
+              class="w-full rounded-sm bg-grey-50-clr py-2 pr-4 pl-8 text-right text-2xl text-green-900-clr placeholder:text-grey-500-clr/60 focus-visible:outline-green-400-clr aria-invalid:outline-orange-clr"
+            />
+            <img
+              src="./images/icon-person.svg"
+              alt=""
+              class="absolute top-1/2 left-4 -translate-y-1/2"
+            />
+          </div>
+        </div>
+        <div
+          class="rounded-2xl bg-green-900-clr p-6 md:p-12 lg:flex lg:flex-1 lg:flex-col lg:justify-between lg:px-8 lg:py-12"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <label for="tip-amount" class="flex flex-col text-white"
+                >Tip Amount
+                <span class="text-sm text-grey-400-clr">/ person</span></label
+              >
+              <output
+                id="tip-amount"
+                for="basic-bill num-of-people 5-percentage 10-percentage 15-percentage 25-percentage 50-percentage custom-percentage"
+                class="text-[2rem] text-green-400-clr md:text-5xl"
+                >$0.00</output
+              >
+            </div>
+            <div class="mt-6 flex items-center justify-between lg:mt-10">
+              <label for="total" class="flex flex-col text-white"
+                >Total
+                <span class="text-sm text-grey-400-clr">/ person</span></label
+              >
+              <output
+                id="total"
+                for="basic-bill num-of-people 5-percentage 10-percentage 15-percentage 25-percentage 50-percentage custom-percentage"
+                class="text-[2rem] text-green-400-clr md:text-5xl"
+                >$0.00</output
+              >
+            </div>
+          </div>
+          <button
+            disabled
+            type="reset"
+            class="mt-8 w-full rounded-md bg-green-400-clr py-2 text-xl text-green-900-clr uppercase transition-[background-color,translate] duration-300 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-green-400-clr enabled:cursor-pointer enabled:hover:translate-y-0.5 enabled:hover:bg-green-200-clr disabled:bg-[#0D686D] disabled:text-[#085C61]"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script src="./main.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-space-mono: "Space Mono", monospace;
+  --color-green-900-clr: hsl(183, 100%, 15%);
+  --color-green-400-clr: hsl(172, 67%, 45%);
+  --color-green-200-clr: hsl(173, 61%, 77%);
+  --color-grey-500-clr: hsl(186, 14%, 43%);
+  --color-grey-400-clr: hsl(184, 14%, 56%);
+  --color-grey-200-clr: hsl(185, 41%, 84%);
+  --color-grey-50-clr: hsl(189, 47%, 97%);
+  --color-orange-clr: hsl(13, 70%, 60%);
+}
+
+fieldset div input:focus-visible + label {
+  background-color: var(--color-green-400-clr);
+  color: var(--color-green-900-clr);
+  outline: 3px solid var(--color-green-400-clr);
+  outline-offset: 3px;
+}
